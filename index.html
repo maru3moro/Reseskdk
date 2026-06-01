@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>miori studio 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #ffe4f0;
+    --pink-soft: #ffb8d9;
+    --pink-main: #ff85c0;
+    --pink-deep: #f06292;
+    --pink-pastel: #ffd6eb;
+    --yellow-soft: #fff9c4;
+    --white: #fffbfd;
+    --text-dark: #5a2d4c;
+    --text-mid: #9c4f7c;
+    --text-soft: #c48aa8;
+    --shadow: rgba(240, 98, 146, 0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--pink-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEARTS BACKGROUND ===== */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-shape {
+    position: absolute;
+    opacity: 0.07;
+    animation: floatHeart linear infinite;
+  }
+  .heart-shape::before,
+  .heart-shape::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: var(--pink-deep);
+    border-radius: 50% 50% 0 0;
+  }
+  .heart-shape::before { left: 50%; transform-origin: 0 100%; transform: rotate(-45deg); }
+  .heart-shape::after { right: 50%; transform-origin: 100% 100%; transform: rotate(45deg); }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0.05; }
+    50% { opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(20deg); opacity: 0.03; }
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #fff0f8 0%, #ffe4f0 50%, #ffd6eb 100%);
+    padding: 28px 20px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 2.5px solid var(--pink-soft);
+    box-shadow: 0 4px 18px var(--shadow);
+  }
+  .header-logo {
+    font-family: 'Mitr', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px #ffd6eb, 0 0 20px rgba(240,98,146,0.3);
+    line-height: 1;
+  }
+  .header-logo span {
+    color: var(--text-mid);
+    font-size: 1rem;
+    font-weight: 300;
+    display: block;
+    letter-spacing: 5px;
+    margin-top: 4px;
+  }
+  .header-tagline {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+  }
+  .header-deco {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.5;
+  }
+  .header-deco.tl { top: 12px; left: 16px; }
+  .header-deco.tr { top: 12px; right: 16px; }
+  .header-deco.bl { bottom: 10px; left: 16px; font-size: 1rem; }
+  .header-deco.br { bottom: 10px; right: 16px; font-size: 1rem; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: rgba(255,255,255,0.82);
+    border: 2px solid var(--pink-pastel);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin: 14px 16px;
+    box-shadow: 0 4px 16px var(--shadow);
+    backdrop-filter: blur(4px);
+  }
+  .card-title {
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--pink-deep);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--pink-soft), transparent);
+    border-radius: 2px;
+  }
+
+  /* ===== HOME PAGE ===== */
+  .hero-section {
+    background: linear-gradient(160deg, #fff0f8, #ffe8f4, #ffd6eb);
+    margin: 14px 16px;
+    border-radius: 24px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 2px solid var(--pink-pastel);
+    box-shadow: 0 6px 24px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: '🌸';
+    position: absolute;
+    font-size: 5rem;
+    opacity: 0.08;
+    top: -10px; right: -10px;
+  }
+  .hero-title {
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .price-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: #fff;
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin: 4px 4px;
+    box-shadow: 0 3px 12px rgba(240,98,146,0.4);
+    letter-spacing: 0.5px;
+  }
+  .price-badges { margin-top: 12px; }
+
+  /* ===== SERVICE ITEMS ===== */
+  .service-list { display: flex; flex-direction: column; gap: 10px; }
+  .service-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(255,240,248,0.9), rgba(255,220,240,0.6));
+    border: 1.5px solid var(--pink-pastel);
+    border-radius: 14px;
+    padding: 12px 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-item:active { transform: scale(0.98); }
+  .service-name {
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    flex: 1;
+  }
+  .service-name small {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--text-soft);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+  .service-price {
+    font-family: 'Mitr', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 10px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+
+  /* ===== STEPS ===== */
+  .step-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--pink-pastel);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(240,98,146,0.35);
+  }
+  .step-text { font-size: 0.88rem; color: var(--text-dark); line-height: 1.6; padding-top: 4px; }
+
+  .note-box {
+    background: linear-gradient(135deg, var(--yellow-soft), #fff9e0);
+    border: 1.5px solid #fde68a;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #7a5a00;
+    line-height: 1.65;
+  }
+
+  /* ===== LINK ITEMS ===== */
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255,240,248,0.9), rgba(255,220,240,0.6));
+    border: 1.5px solid var(--pink-pastel);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .link-item:active { transform: scale(0.98); }
+  .link-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(240,98,146,0.3);
+  }
+  .link-label { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); }
+  .link-desc { font-size: 0.78rem; color: var(--text-soft); margin-top: 1px; }
+  .link-arrow { margin-left: auto; color: var(--pink-soft); font-size: 1.1rem; }
+
+  /* ===== CONTACT ===== */
+  .contact-card {
+    background: linear-gradient(135deg, var(--pink-deep), #e91e8c);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 14px 16px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 6px 24px rgba(240,98,146,0.4);
+  }
+  .contact-card h3 {
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--pink-deep);
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .contact-btn:active { transform: scale(0.97); }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 2px solid var(--pink-pastel);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -4px 20px var(--shadow);
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    gap: 3px;
+    position: relative;
+  }
+  .nav-item.active .nav-icon { transform: scale(1.15); }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 25%; right: 25%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink-main), var(--pink-deep));
+    border-radius: 0 0 4px 4px;
+  }
+  .nav-icon { font-size: 1.3rem; line-height: 1; }
+  .nav-label {
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.68rem;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+  }
+  .nav-item.active .nav-label { color: var(--pink-deep); font-weight: 500; }
+
+  /* ===== SECTION HEADING ===== */
+  .section-head {
+    padding: 16px 16px 4px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--pink-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== INFO TAG ===== */
+  .info-tag {
+    display: inline-block;
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    margin-right: 5px;
+    margin-top: 5px;
+  }
+
+  .scroll-content { animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .divider {
+    border: none;
+    border-top: 1.5px dashed var(--pink-pastel);
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hearts Background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- HEADER (shared) -->
+<div class="header">
+  <div class="header-deco tl">🌸</div>
+  <div class="header-deco tr">🌸</div>
+  <div class="header-deco bl">✨</div>
+  <div class="header-deco br">✨</div>
+  <div class="header-logo">
+    miori studio
+    <span>ร้านรับทำป้ายตกแต่ง</span>
+  </div>
+  <div class="header-tagline">ป้ายสวย ✦ ราคาน่ารัก ✦ งานส่งไว</div>
+</div>
+
+<!-- ======== HOME PAGE ======== -->
+<div class="page active scroll-content" id="page-home">
+
+  <div class="hero-section">
+    <div class="hero-title">🎀 ยินดีต้อนรับสู่ miori studio</div>
+    <div class="hero-sub">รับทำป้ายแต่งและลายน้ำสวยๆ<br>สไตล์คิวต์ น่ารัก หลากหลายแบบ</div>
+    <div class="price-badges">
+      <span class="price-badge">🏷️ ป้ายเริ่มต้น 59.-</span>
+      <span class="price-badge">💧 ลายน้ำเริ่มต้น 29.-</span>
+    </div>
+  </div>
+
+  <div class="section-head">🎨 งานที่รับทำ</div>
+  <div class="card">
+    <div class="service-list">
+      <div class="service-item">
+        <div class="service-name">🌸 ป้ายแนวกระดาษ</div>
+        <div class="service-price">฿59</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">🎭 ป้ายแนวเฮด</div>
+        <div class="service-price">฿59</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">☁️ ป้ายแนวเมฆปุ๊กปิ๊ก v.2</div>
+        <div class="service-price">฿69</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">💫 ป้ายแนวความฝันชั่วนิรัน</div>
+        <div class="service-price">฿69</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">🌫️ ป้ายแนวหมอกแห่งความฝัน</div>
+        <div class="service-price">฿79</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">⭐ ป้ายเรทต่างๆ</div>
+        <div class="service-price">฿79</div>
+      </div>
+      <div class="service-item">
+        <div class="service-name">🧚 ป้ายแนวแฟรี่เทล</div>
+        <div class="service-price">฿89</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">⏱️ เงื่อนไขงาน</div>
+  <div class="card">
+    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+      <span class="info-tag">⏳ รอคิว 4–8 ชั่วโมง</span>
+      <span class="info-tag">⚡ งานเร่ง ×2 ของราคา</span>
+      <span class="info-tag">💳 โอนก่อน = ลงคิว</span>
+      <span class="info-tag">💬 รับผ่อน/มัดจำ สอบถามได้</span>
+    </div>
+    <hr class="divider">
+    <div style="font-size:0.85rem; color:var(--text-mid); line-height:1.65;">
+      💌 โอนเงินหลังบรีฟเสร็จแล้วนะคะ<br>
+      📋 พิมพ์รายละเอียดให้ครบถ้วน เช็คให้ดีก่อนส่งค่ะ
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <h3>💬 ติดต่อสั่งงาน</h3>
+    <a href="https://www.facebook.com/profile.php?id=61586035258954" target="_blank" class="contact-btn">
+      <span>📘</span> Facebook miori studio
+    </a>
+  </div>
+
+</div>
+
+<!-- ======== BLOX PAGE ======== -->
+<div class="page scroll-content" id="page-blox">
+  <div class="section-head">🧱 เลือกบล็อก</div>
+  <div class="card">
+    <div style="font-size:0.88rem; color:var(--text-mid); line-height:1.7; margin-bottom:14px;">
+      เลือกบล็อกที่ชอบเพื่อใช้ประกอบในงานของคุณค่ะ ดูตัวอย่างได้ที่ลิงก์ด้านล่างนี้เลย 🎀
+    </div>
+    <a href="https://drive.google.com/drive/folders/1DrbeXs69UWEV-7M1MyYU0feF4Ss5QKyD" target="_blank" class="link-item" style="margin-bottom:10px;">
+      <div class="link-icon">🧱</div>
+      <div>
+        <div class="link-label">ดูบล็อกทั้งหมด</div>
+        <div class="link-desc">คลิกเพื่อเปิด Google Drive</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1wVEoPH3lRjf0TdAi-NZPddQ5QYRO0_DD" target="_blank" class="link-item" style="margin-bottom:0;">
+      <div class="link-icon">🖼️</div>
+      <div>
+        <div class="link-label">ดูตัวอย่างงาน</div>
+        <div class="link-desc">พอร์ตฟอลิโอผลงานของร้าน</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="section-head">📋 วิธีสั่งบล็อก</div>
+  <div class="card">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-text">ดูตัวอย่างบล็อกจากลิงก์ด้านบนก่อนค่ะ</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-text">เลือกบล็อกที่ชอบ แจ้งชื่อ/รูปแบบที่ต้องการ</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-text">ส่งรายละเอียดและโทนสี/พาเลทให้ทางร้านค่ะ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TOON PAGE ======== -->
+<div class="page scroll-content" id="page-toon">
+  <div class="section-head">🎨 เลือกตูน</div>
+  <div class="card">
+    <div style="font-size:0.88rem; color:var(--text-mid); line-height:1.7; margin-bottom:14px;">
+      เลือกตูน (ตัวละคร) ที่ต้องการลงในป้ายได้เลยค่ะ มีให้เลือกหลายแบบ 🌸
+    </div>
+    <a href="https://drive.google.com/drive/folders/1w4i7tAcvXdWSPWB0gS5XiRjlO_4qGyAb" target="_blank" class="link-item" style="margin-bottom:0;">
+      <div class="link-icon">🎭</div>
+      <div>
+        <div class="link-label">ดูตูนทั้งหมด</div>
+        <div class="link-desc">คลิกเพื่อเปิด Google Drive</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="section-head">🎀 เลือกของตกแต่ง</div>
+  <div class="card">
+    <div style="font-size:0.88rem; color:var(--text-mid); line-height:1.7; margin-bottom:14px;">
+      เพิ่มความน่ารักให้ป้ายด้วยของตกแต่งสุดคิวต์ 💕
+    </div>
+    <a href="https://drive.google.com/drive/folders/1nIJcg_vhLkPfRDJAE8nySf55U2UMe2yO" target="_blank" class="link-item" style="margin-bottom:0;">
+      <div class="link-icon">✨</div>
+      <div>
+        <div class="link-label">ดูของตกแต่งทั้งหมด</div>
+        <div class="link-desc">คลิกเพื่อเปิด Google Drive</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+</div>
+
+<!-- ======== PAYMENT PAGE ======== -->
+<div class="page scroll-content" id="page-payment">
+  <div class="section-head">🛒 ขั้นตอนการสั่งงาน</div>
+  <div class="card">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-text">ดูตัวอย่างงาน บล็อก และตูนของตกแต่งจากลิงก์ก่อนนะคะ</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-text">แจ้งว่าสนใจป้ายไหน ตูนตัวไหน โทนสีอะไร พร้อมส่งพาเลทสีให้ร้าน</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-text">พิมพ์รายละเอียดที่ต้องการลงในป้ายให้ครบถ้วนค่ะ</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-text">โอนเงินหลังบรีฟเสร็จ การโอน = ลงคิวเริ่มงานทันทีค่ะ</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-text">รอร้านส่งเช็คงานภายในเวลาที่กำหนดนะคะ ✨</div>
+    </div>
+  </div>
+
+  <div class="section-head">⏱️ ระยะเวลา & ราคา</div>
+  <div class="card">
+    <div class="service-item" style="margin-bottom:8px;">
+      <div class="service-name">ปกติ<small>รอคิว 4–8 ชั่วโมง</small></div>
+      <div class="service-price">ราคาปกติ</div>
+    </div>
+    <div class="service-item">
+      <div class="service-name">งานเร่ง ⚡<small>เร็วกว่ากำหนด</small></div>
+      <div class="service-price">×2</div>
+    </div>
+    <div class="note-box">
+      ⚠️ <strong>หมายเหตุ</strong><br>
+      ลูกค้าพิมพ์อะไรมา ได้งานแบบนั้นนะคะ ถ้าต้องการอะไรแบบไหน พิมพ์ให้ละเอียดถี่ถ้วน เช็คให้ดีก่อนส่งน้า 💕<br><br>
+      ราคาเหมา / รับผ่อน / มัดจำ สอบถามก่อนได้ค่ะ
+    </div>
+  </div>
+
+  <div class="section-head">📊 เช็คคิวงาน</div>
+  <div class="card" style="padding: 14px 16px;">
+    <a href="https://docs.google.com/spreadsheets/d/1-FdSIRlWdqaiypReK_ER95wd8PWxHJHZpHq2tXZRt6Q/edit?usp=drivesdk" target="_blank" class="link-item" style="margin-bottom:0;">
+      <div class="link-icon">📊</div>
+      <div>
+        <div class="link-label">เช็คคิวงาน</div>
+        <div class="link-desc">ดูสถานะคิวปัจจุบัน</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="contact-card">
+    <h3>💬 พร้อมสั่งงานแล้วใช่ไหม?</h3>
+    <a href="https://www.facebook.com/profile.php?id=61586035258954" target="_blank" class="contact-btn">
+      <span>📘</span> ติดต่อทาง Facebook
+    </a>
+  </div>
+</div>
+
+<!-- ======== BOTTOM NAV ======== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchPage('home', this)">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-item" onclick="switchPage('blox', this)">
+    <span class="nav-icon">🧱</span>
+    <span class="nav-label">Blox</span>
+  </button>
+  <button class="nav-item" onclick="switchPage('toon', this)">
+    <span class="nav-icon">🎨</span>
+    <span class="nav-label">Toon</span>
+  </button>
+  <button class="nav-item" onclick="switchPage('toon', this)" id="nav-decor" onclick="switchPage('decor', this)">
+    <span class="nav-icon">✨</span>
+    <span class="nav-label">Decor</span>
+  </button>
+  <button class="nav-item" onclick="switchPage('payment', this)">
+    <span class="nav-icon">💳</span>
+    <span class="nav-label">Payment</span>
+  </button>
+</nav>
+
+<script>
+  // Generate hearts background
+  const bg = document.getElementById('heartsBg');
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-shape';
+    const size = 20 + Math.random() * 50;
+    h.style.cssText = `
+      width:${size}px; height:${size*0.9}px;
+      left:${Math.random()*100}%;
+      animation-duration:${12 + Math.random()*18}s;
+      animation-delay:-${Math.random()*20}s;
+    `;
+    bg.appendChild(h);
+  }
+
+  // Fix decor nav button
+  document.getElementById('nav-decor').onclick = function() {
+    switchPage('toon', this);
+    // scroll to decor section
+    setTimeout(() => {
+      const el = document.querySelector('#page-toon .section-head:nth-of-type(2)');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+
+  function switchPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Override nav buttons properly
+  const navButtons = document.querySelectorAll('.bottom-nav .nav-item');
+  const pages = ['home', 'blox', 'toon', 'toon', 'payment'];
+  navButtons.forEach((btn, i) => {
+    btn.onclick = function() {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      navButtons.forEach(n => n.classList.remove('active'));
+      document.getElementById('page-' + pages[i]).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (i === 3) {
+        setTimeout(() => {
+          const headings = document.querySelectorAll('#page-toon .section-head');
+          if (headings[1]) headings[1].scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    };
+  });
+</script>
+</body>
+</html>
